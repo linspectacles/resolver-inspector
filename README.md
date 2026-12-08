@@ -9,16 +9,16 @@ Current release: **0.0.14**
 Repository: <https://github.com/linspectacles/resolver-inspector>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/resolver-inspector.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/resolver-inspector.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/resolver-inspector.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/resolver-inspector.png"
       alt="Resolver Inspector screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Resolver Inspector is
+## Overview
 
 Resolver Inspector shows what the system resolver is configured to use and, where `systemd-resolved` is already running, what its manager/link interfaces report.
 
@@ -59,7 +59,7 @@ Detailed cache contents are requested through `resolvectl show-cache` only when 
 
 Shows resolver/cache/DNSSEC metrics exposed by the backend with concise meaning text.
 
-## Data sources
+## Data sources and acquisition
 
 Primary resolved backend:
 
@@ -71,11 +71,11 @@ Fallback/context:
 - `/etc/nsswitch.conf`
 - `resolvectl show-cache` for detailed cache contents only under the conditions described above
 
-## Interface and export
+## Interface
 
 The View selector, Search/filter row, table and Metadata Details follow the common inspector model. Refresh updates the active snapshot. Options provides Appearance, Sources, Export and About.
 
-## Read-only guarantees
+## Read-only and scope boundaries
 
 Resolver Inspector never changes DNS servers, domains, routing/default-route state, protocol modes, DNSSEC, cache contents, statistics, NSS or `resolv.conf`. It never runs `resolvectl monitor` and performs no background query capture.
 
@@ -101,6 +101,8 @@ The current source is directly runnable on Linux. Runtime requirements are delib
 - `resolvectl` is optional and used only for the detailed Cache view after resolved is confirmed running.
 
 A local virtual environment is a straightforward way to run the applet without installing its Python GUI dependency into the system Python environment:
+
+The standalone launcher imports the `linspectacles_resolver_inspector` package. If your extracted source folder has a different name (for example, `resolver-inspector-main` after downloading from GitHub), rename it to `linspectacles_resolver_inspector` first. Run the following commands from its parent directory:
 
 ```bash
 python3 -m venv .venv
@@ -130,24 +132,24 @@ The applet source is contained in:
 ```text
 linspectacles_resolver_inspector/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── resolver_inspector/
     ├── __init__.py
     ├── _support.py
     ├── applet.py
     ├── icon.png
-    ├── resolver_backend.py
-    └── README.md
+    ├── README.md
+    └── resolver_backend.py
 ```
 
 `applet.json` provides the LinSpectacles applet identity and entrypoint metadata, while `create_applet()` in `applet.py` provides the host-loadable widget factory. `standalone.py` launches the same applet as an independent window.
 
 ## Configuration
 
-UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. The exact persisted presentation fields depend on the applet, but are limited to UI/inspection presentation state such as view/filter choices, columns, sorting, splitter/layout state and Metadata Details where implemented.
+UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. Resolver Inspector saves the selected view, per-view filters, column widths, visibility and sorting, splitter sizes for each layout, and Metadata Details visibility and layout.
 
 The applet does not use configuration persistence as a path to modify the inspected Linux subsystem.
 
@@ -163,6 +165,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/resolver-inspector>
 - Issues: <https://github.com/linspectacles/resolver-inspector/issues>
 
